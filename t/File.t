@@ -97,4 +97,20 @@ diag Dumper $module if $TEST_VERBOSE;
     is($module->version, '0.01', 'Testing the version');
 }
 
+{
+    my $module = Module::Info::File->new_from_file('t/lib/Zero.pm');
+    is($module->version, '0', 'Testing a version of zero read from a file');
+}
+
+{
+    my $module = Module::Info::File->new_from_data(version => 0);
+    is($module->version, '0', 'Testing a version of zero given as data');
+}
+
+{
+    my $module = Module::Info::File->new_from_file('t/lib/Baz.pm');
+    ok($module->version(0), 'Testing the version accessor with zero');
+    is($module->version, '0', 'Testing the version set to zero');
+}
+
 done_testing();

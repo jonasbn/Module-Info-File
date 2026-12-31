@@ -1,5 +1,10 @@
 Changes file for Module::Info::File
 
+1.02 Not Released
+
+- A version of 0 is no longer reported as missing, see issue #9
+
+
 1.01 2019-09-06 maintenance release, updated not required
 
 - Improvedments to POD formatting, patch from Mohammad S Anwar
