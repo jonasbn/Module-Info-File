@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and author tests
+    runs-on: ubuntu-24.04
+    container:
+      image: perldocker/perl-tester:5.44
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      # Dist::Zilla asks git for the repository URL
+      - name: Let git read the workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install Dist::Zilla plugins
+        run: dzil authordeps --missing | cpm install -g -
+      - name: Install dependencies
+        run: dzil listdeps --author --missing | cpm install -g -
+      - name: Run tests, with author and release checks
+        run: dzil test --release --author
+      - name: Build the distribution
+        run: dzil build --in dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+
+  # The test jobs run against the built distribution, as a CPAN user would
+  linux:
+    name: Perl ${{ matrix.perl-version }} on Linux
+    needs: build
+    runs-on: ubuntu-24.04
+    container:
+      image: perldocker/perl-tester:${{ matrix.perl-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        perl-version:
+          - "5.8"
+          - "5.10"
+          - "5.12"
+          - "5.14"
+          - "5.16"
+          - "5.18"
+          - "5.20"
+          - "5.22"
+          - "5.24"
+          - "5.26"
+          - "5.28"
+          - "5.30"
+          - "5.32"
+          - "5.34"
+          - "5.36"
+          - "5.38"
+          - "5.40"
+          - "5.42"
+          - "5.44"
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+      # META.yml rather than Build.PL, which would need Module::Build
+      - name: Install dependencies
+        run: cpm install -g --metafile META.yml
+      - name: Run tests
+        run: prove -lr t
+
+  macos:
+    name: Perl ${{ matrix.perl-version }} on macOS
+    needs: build
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        perl-version:
+          - "5.30"
+          - "5.42"
+          - "5.44"
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl-version }}
+      - uses: perl-actions/setup-cpm@v1
+        with:
+          version: compat
+      - name: Install dependencies
+        run: cpm install -g --metafile META.yml
+      - name: Run tests
+        run: prove -lr t
+
+  windows:
+    name: Perl ${{ matrix.perl-version }} on Windows
+    needs: build
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        perl-version:
+          - "5.30"
+          - "5.42"
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: ${{ matrix.perl-version }}
+          distribution: strawberry
+      - uses: perl-actions/setup-cpm@v1
+        with:
+          version: compat
+      - name: Install dependencies
+        run: cpm install -g --metafile META.yml
+      - name: Run tests
+        run: prove -lr t

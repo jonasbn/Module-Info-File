@@ -23,7 +23,7 @@ dzil clean                                         # remove them
 
 `dzil test` and `dzil build` overwrite `README.md` in the repository root. It is generated from the POD in `lib/Module/Info/File.pm`, so make documentation changes in the POD.
 
-No CI runs on pull requests, so local test runs are the only verification.
+CI (`.github/workflows/ci.yml`) runs `dzil test --release --author`, then tests the built distribution on Perl 5.8 and later on Linux, and on a few versions on macOS and Windows.
 
 ## Architecture
 
