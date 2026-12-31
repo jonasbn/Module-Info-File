@@ -5,6 +5,7 @@ use warnings;
 use base 'Module::Info';
 use Carp;
 use File::Basename; # fileparse
+use File::Spec;
 use vars qw($VERSION);
 use Module::Metadata;
 use Try::Tiny; # try catch
@@ -21,6 +22,7 @@ sub new_from_file {
         name    => $info->name,
         dir     => $dir,
         file    => $filename,
+        path    => File::Spec->rel2abs($filepath),
         version => $info->version,
     );
 }
@@ -53,6 +55,10 @@ sub version {
         return $self->{version};
     }
     else {
+        # Module::Info reads 'file', which here is only the basename, so
+        # point it at the full path for the duration of the lookup
+        local $self->{file} = $self->{path} || $self->{file};
+
         try {
             return $self->SUPER::version();
 

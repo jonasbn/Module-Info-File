@@ -4,6 +4,9 @@ use strict;
 use Data::Dumper;
 use Test::More;
 use File::Basename; # fileparse
+use File::Temp qw(tempdir);
+use File::Spec;
+use Cwd qw(getcwd);
 
 use Env qw($TEST_VERBOSE);
 
@@ -111,6 +114,28 @@ diag Dumper $module if $TEST_VERBOSE;
     my $module = Module::Info::File->new_from_file('t/lib/Baz.pm');
     ok($module->version(0), 'Testing the version accessor with zero');
     is($module->version, '0', 'Testing the version set to zero');
+}
+
+# A file of the same name in the current directory must not be read
+{
+    my $cwd = getcwd();
+    my $dir = tempdir( CLEANUP => 1 );
+
+    open my $fh, '>', File::Spec->catfile($dir, 'Baz.pm') or die $!;
+    print {$fh} qq{package Baz;\n\n\$VERSION = '9.99';\n\n1;\n};
+    close $fh or die $!;
+
+    my $absolute = File::Spec->rel2abs('t/lib/Baz.pm');
+    my $module = Module::Info::File->new_from_file('t/lib/Baz.pm');
+
+    chdir $dir or die $!;
+
+    is($module->version, undef, 'Testing the version after changing directory');
+    is(Module::Info::File->new_from_file($absolute)->version, undef,
+        'Testing the version of a file outside the current directory');
+    is($module->file, 'Baz.pm', 'Testing that the file is still the basename');
+
+    chdir $cwd or die $!;
 }
 
 done_testing();
