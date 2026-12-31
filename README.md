@@ -8,7 +8,7 @@ Module::Info::File - retrieve module information from a file
 
 # VERSION
 
-This POD describes version 1.00 of Module::Info::File
+This POD describes version 1.02 of Module::Info::File
 
 # SYNOPSIS
 
@@ -92,7 +92,7 @@ Module::Info::File will be obsolete and can be discontinued.
 
 # SEE ALSO
 
-- [Module::Info](https://metacpan.org/pod/Module::Info), by Mattia Barbon
+- [Module::Info](https://metacpan.org/pod/Module%3A%3AInfo), by Mattia Barbon
 - `script/version.pl`
 
 # BUGS AND LIMITATIONS
@@ -118,11 +118,11 @@ The queue on rt.cpan.org is no longer used.
 Eric D. Paterson scanned his complete CPAN installation and got and came across
 a few problems:
 
-- [DBD::Oracle](https://metacpan.org/pod/DBD::Oracle), the package was defined in a closure, this is handled from
+- [DBD::Oracle](https://metacpan.org/pod/DBD%3A%3AOracle), the package was defined in a closure, this is handled from
 Module::Info::File 0.09.
-- [Archive::Zip::Tree](https://metacpan.org/pod/Archive::Zip::Tree), which is installed, however deprecated and does NOT
+- [Archive::Zip::Tree](https://metacpan.org/pod/Archive%3A%3AZip%3A%3ATree), which is installed, however deprecated and does NOT
 contain a package defition.
-- [CGI::Apache](https://metacpan.org/pod/CGI::Apache), where the installed version was located in CGI/apache.pm
+- [CGI::Apache](https://metacpan.org/pod/CGI%3A%3AApache), where the installed version was located in CGI/apache.pm
 so the casing was not uniform with the package definition, I have asked Eric
 for further information on this issue, regarding his version and installation.
 
@@ -143,11 +143,11 @@ to work on the same environments as perl itself.
 
 # DEPENDENCIES
 
-This module is a sub-class of [Module::Info](https://metacpan.org/pod/Module::Info), so the following direct
+This module is a sub-class of [Module::Info](https://metacpan.org/pod/Module%3A%3AInfo), so the following direct
 dependencies have to be met:
 
-- [Module::Info](https://metacpan.org/pod/Module::Info) 0.20
-- [File::Spec](https://metacpan.org/pod/File::Spec), to work on non-unix operating systems
+- [Module::Info](https://metacpan.org/pod/Module%3A%3AInfo) 0.20
+- [File::Spec](https://metacpan.org/pod/File%3A%3ASpec), to work on non-unix operating systems
 - Perl 5.6.0 and above
 
     Compability for older perls is no longer required, if somebody would
@@ -160,8 +160,8 @@ In no particular order
 - xzsxhcs, for reporting issue #9
 - Mohammad S Anwar, for PRs #6
 - Dai Okabayashi (bayashi), for PRs #2 and #3
-- Jeffrey Ryan Thalhammer, for [Perl::Critic](https://metacpan.org/pod/Perl::Critic)
-- chromatic, for [Test::Kwalitee](https://metacpan.org/pod/Test::Kwalitee)
+- Jeffrey Ryan Thalhammer, for [Perl::Critic](https://metacpan.org/pod/Perl%3A%3ACritic)
+- chromatic, for [Test::Kwalitee](https://metacpan.org/pod/Test%3A%3AKwalitee)
 - Eric D. Peterson, for reporting bugs resulting in an improvement
 - Lars Thegler. tagg (LTHEGLER), for not letting me go easily, a patch and
 suggesting the list context variation.

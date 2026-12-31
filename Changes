@@ -1,6 +1,6 @@
 Changes file for Module::Info::File
 
-1.02 Not Released
+1.02 2026-12-31 maintenance and security release, update recommended
 
 - A module with a $VERSION of 0 is no longer reported as having no version,
   version() could return the string "undef" for such a module
@@ -13,6 +13,8 @@ Changes file for Module::Info::File
   https://github.com/jonasbn/Module-Info-File/issues/11
 - Security: looking up a missing version no longer runs a command or
   overwrites a file when the file name contains "|" or ">"
+- Added a BUG REPORTING section, pointing to GitHub issues instead of
+  rt.cpan.org, see https://github.com/jonasbn/Module-Info-File/issues/7
 
 
 1.01 2019-09-06 maintenance release, updated not required

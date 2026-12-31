@@ -10,7 +10,7 @@ use vars qw($VERSION);
 use Module::Metadata;
 use Try::Tiny; # try catch
 
-$VERSION = '1.01';
+$VERSION = '1.02';
 
 sub new_from_file {
     my ( $proto, $filepath ) = @_;
@@ -91,7 +91,7 @@ Module::Info::File - retrieve module information from a file
 
 =head1 VERSION
 
-This POD describes version 1.00 of Module::Info::File
+This POD describes version 1.02 of Module::Info::File
 
 =head1 SYNOPSIS
 
