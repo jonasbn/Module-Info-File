@@ -85,9 +85,6 @@
 -[\d\.\_]+\.tar
 -[\d\.\_]+\.tar\.gz
 
-# Github files
-\.travis\.yml
-
 # Komodo files
 \.komodoproject
 \.kpf
