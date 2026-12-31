@@ -150,6 +150,7 @@ dependencies have to be met:
 
 In no particular order
 
+- xzsxhcs, for reporting issue #9
 - Mohammad S Anwar, for PRs #6
 - Dai Okabayashi (bayashi), for PRs #2 and #3
 - Jeffrey Ryan Thalhammer, for [Perl::Critic](https://metacpan.org/pod/Perl::Critic)

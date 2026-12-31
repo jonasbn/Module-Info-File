@@ -267,6 +267,10 @@ In no particular order
 
 =item *
 
+xzsxhcs, for reporting issue #9
+
+=item *
+
 Mohammad S Anwar, for PRs #6
 
 =item *
