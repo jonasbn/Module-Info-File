@@ -31,10 +31,10 @@ sub new_from_data {
     my $self = bless {}, $class || ref $class;
 
     foreach ( keys %params ) {
-        $self->{$_} = $params{$_} || undef;
+        $self->{$_} = $params{$_};
     }
 
-    if ( !$self->{'version'} ) {
+    if ( !defined $self->{'version'} ) {
         $self->{'version'} = $self->version();
     }
 
@@ -44,12 +44,12 @@ sub new_from_data {
 sub version {
     my ( $self, $version ) = @_;
 
-    if ($version) {
+    if ( defined $version ) {
         $self->{version} = $version;
         return 1;
     }
 
-    if ( $self->{version} ) {
+    if ( defined $self->{version} ) {
         return $self->{version};
     }
     else {
@@ -264,6 +264,10 @@ require this I would be willing to invest the time and effort.
 In no particular order
 
 =over 4
+
+=item *
+
+xzsxhcs, for reporting issue #9
 
 =item *
 
