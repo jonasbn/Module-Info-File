@@ -138,4 +138,32 @@ diag Dumper $module if $TEST_VERBOSE;
     chdir $cwd or die $!;
 }
 
+# Module::Info opens the file with two arguments, where the name can select a mode
+SKIP: {
+    skip 'needs a POSIX shell', 2 if $^O eq 'MSWin32';
+
+    my $dir    = tempdir( CLEANUP => 1 );
+    my $marker = File::Spec->catfile($dir, 'executed');
+    my $script = File::Spec->catfile($dir, 'Evil.pm');
+    my $victim = File::Spec->catfile($dir, 'victim');
+
+    my %files = (
+        $script       => qq{#!/bin/sh\ntouch "$marker"\n},
+        "$script|"    => qq{package Evil;\n\n1;\n},
+        $victim       => qq{precious\n},
+    );
+    while ( my ($file, $content) = each %files ) {
+        open my $fh, '>', $file or die $!;
+        print {$fh} $content;
+        close $fh or die $!;
+    }
+    chmod 0755, $script or die $!;
+
+    Module::Info::File->new_from_file("$script|");
+    ok(!-e $marker, 'Testing that a file name is not run as a command');
+
+    Module::Info::File->new_from_data( file => ">$victim" );
+    ok(-s $victim, 'Testing that a file name does not truncate a file');
+}
+
 done_testing();

@@ -56,8 +56,11 @@ sub version {
     }
     else {
         # Module::Info reads 'file', which here is only the basename, so
-        # point it at the full path for the duration of the lookup
-        local $self->{file} = $self->{path} || $self->{file};
+        # point it at the full path for the duration of the lookup. It uses a
+        # two-argument open, so state the read mode, or a name like "x|" would
+        # be run as a command
+        my $file = $self->{path} || $self->{file};
+        local $self->{file} = defined $file ? "<$file" : $file;
 
         try {
             return $self->SUPER::version();
