@@ -99,6 +99,9 @@
 # Perl::Tidy error files
 \bperltidy\.ERR
 
+# Claude Code instructions
+^CLAUDE\.md$
+
 # Jekyll github pages files
 _config.yml
 ^assets
