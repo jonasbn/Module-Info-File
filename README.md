@@ -106,6 +106,13 @@ The method currently only support the following version number lines:
 
         $VERSION = 0.01;
 
+# BUG REPORTING
+
+Please report bugs and feature requests as GitHub issues:
+[https://github.com/jonasbn/Module-Info-File/issues](https://github.com/jonasbn/Module-Info-File/issues)
+
+The queue on rt.cpan.org is no longer used.
+
 # INCOMPATIBILITIES
 
 Eric D. Paterson scanned his complete CPAN installation and got and came across
